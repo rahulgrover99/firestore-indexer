@@ -1,0 +1,81 @@
+{
+  "name": "firestore-indexer",
+  "displayName": "Firestore Indexer",
+  "description": "Analyzes Python code to suggest Firestore indexes.",
+  "version": "0.0.1",
+  "publisher": "firestore-indexer",
+  "author": {
+    "name": "Rahul Grover"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rahulgrover99/firestore-indexer.git"
+  },
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Database"
+  ],
+  "keywords": [
+    "firestore",
+    "firebase",
+    "index",
+    "database",
+    "python",
+    "query",
+    "performance"
+  ],
+  "activationEvents": [
+    "onCommand:firestore-indexer.suggestIndexes"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "firestore-indexer.suggestIndexes",
+        "title": "Suggest Firestore Indexes",
+        "category": "Firestore"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "firestore-indexer.suggestIndexes",
+          "when": "resourceLangId == python"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "eslint": "^9.32.0",
+    "esbuild": "^0.25.8",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.2",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
